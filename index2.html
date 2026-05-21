@@ -1,0 +1,438 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#050816,#140b2d,#2d0b45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:floatingStars linear infinite;
+}
+
+@keyframes floatingStars{
+    0%{
+        transform:translateY(100vh) translateX(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    50%{
+        transform:translateY(50vh) translateX(30px);
+    }
+
+    100%{
+        transform:translateY(-120vh) translateX(-30px);
+        opacity:0;
+    }
+}
+
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1; transform:scale(1.5);}
+}
+
+.center-box{
+    position:relative;
+    z-index:10;
+    text-align:center;
+}
+
+.magic-btn{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    font-size:2rem;
+    font-weight:700;
+    color:white;
+    background:linear-gradient(135deg,#ff4b91,#7b2ff7);
+    box-shadow:
+      0 0 20px #ff4b91,
+      0 0 60px #7b2ff7;
+    animation:pulse 2s infinite;
+    transition:0.4s;
+}
+
+.magic-btn:hover{
+    transform:scale(1.1) rotate(5deg);
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+.proposal-card{
+    display:none;
+    width:90%;
+    max-width:750px;
+    padding:45px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    color:white;
+    animation:romanticEntry 2s ease;
+    box-shadow:
+      0 0 20px rgba(255,255,255,0.1),
+      0 0 50px rgba(255,105,180,0.3),
+      0 0 90px rgba(123,47,247,0.4);
+    position:relative;
+    overflow:hidden;
+}
+
+@keyframes romanticEntry{
+
+    0%{
+        opacity:0;
+        transform:
+        perspective(1200px)
+        rotateX(90deg)
+        scale(0.2);
+        filter:blur(20px);
+    }
+
+    100%{
+        opacity:1;
+        transform:
+        perspective(1200px)
+        rotateX(0deg)
+        scale(1);
+        filter:blur(0);
+    }
+}
+
+.proposal-card::before{
+    content:'';
+    position:absolute;
+    inset:-3px;
+    border-radius:35px;
+    padding:3px;
+
+    background:linear-gradient(
+      45deg,
+      #ff4b91,
+      #7b2ff7,
+      #00f7ff,
+      #ff4b91
+    );
+
+    background-size:300% 300%;
+
+    animation:borderGlow 6s linear infinite;
+
+    z-index:-1;
+}
+
+@keyframes borderGlow{
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+.typing{
+    border-right:3px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 4s steps(40,end) forwards;
+}
+
+@keyframes typing{
+    from{width:0;}
+    to{width:100%;}
+}
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.answer-btn{
+    padding:16px 38px;
+    border:none;
+    border-radius:40px;
+    font-size:1.1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ffffff;
+    color:#ff2e88;
+}
+
+.no{
+    background:transparent;
+    color:white;
+    border:2px solid white;
+}
+
+.answer-btn:hover{
+    transform:scale(1.12);
+}
+
+.final-message{
+    margin-top:25px;
+    font-size:1.7rem;
+    display:none;
+    animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px white;}
+    to{text-shadow:0 0 30px #ff7ac6;}
+}
+
+.floating-heart{
+    position:absolute;
+    font-size:24px;
+    animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-700px) scale(1.8);
+        opacity:0;
+    }
+}
+
+.music-note{
+    position:absolute;
+    bottom:20px;
+    right:20px;
+    color:white;
+    font-size:1rem;
+    opacity:0.7;
+}
+.names{
+
+   color:white;
+
+   font-size:2.3rem;
+
+   margin-bottom:25px;
+
+   font-weight:700;
+
+   letter-spacing:2px;
+
+   text-shadow:
+      0 0 10px #ff4b91,
+      0 0 20px #ff4b91,
+      0 0 40px #7b2ff7;
+
+   animation:nameGlow 3s infinite alternate;
+}
+@keyframes nameGlow{
+
+   from{
+      transform:scale(1);
+      opacity:0.8;
+   }
+
+   to{
+      transform:scale(1.05);
+      opacity:1;
+   }
+}
+
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="center-box">
+
+<h2 class="names">
+Ikram ❤️ MEGHA
+</h2>
+
+
+<button class="magic-btn" id="openBtn" onclick="openProposal()">
+OPEN ✨
+</button>
+
+<div class="proposal-card" id="proposalCard">
+
+<h1>🌌 A Message From My Heart 🌌</h1>
+
+<p class="typing">
+Every moment with you feels like magic...
+</p>
+
+<p>
+Among billions of stars in this universe,
+my heart chose only one person — AND IT'S ONLY & ONLY YOU ❤️
+<br><br>
+Your smile feels like peace.
+Your presence feels like home.
+And today...
+I want to ask the most important question of my life.
+</p>
+
+<h1>Will You Be My Forever? 💍</h1>
+
+<h3 id="timer" class="love-timer"></h3>
+
+
+
+<div class="buttons">
+<button class="answer-btn yes" onclick="accepted()">
+YES ❤️
+</button>
+
+<button class="answer-btn no" id="noBtn">
+NO 🙈
+</button>
+</div>
+
+<div class="final-message" id="finalMessage">
+✨ You just made my universe complete and full of happiness ❤️ ✨
+</div>
+
+</div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="kitaab.mp3" type="audio/mpeg">
+</audio>
+
+</script>
+</div>
+
+<script>
+
+
+// Create stars
+const stars = document.getElementById('stars');
+
+for(let i=0;i<200;i++){
+    let star=document.createElement('div');
+    star.classList.add('star');
+    star.style.left=Math.random()*100+'vw';
+    star.style.top=Math.random()*100+'vh';
+    star.style.animationDuration=(Math.random()*3+1)+'s';
+    stars.appendChild(star);
+}
+
+// Open proposal
+function openProposal(){
+
+    document.getElementById('openBtn').style.display='none';
+
+    document.getElementById('proposalCard').style.display='block';
+
+    const music = document.getElementById('bgMusic');
+
+    music.volume = 0.5;
+
+    music.play()
+    .then(() => {
+        console.log("Music started");
+    })
+    .catch((error) => {
+        console.log("Autoplay blocked:", error);
+    });
+
+    launchHearts();
+}
+
+// Accepted
+function accepted(){
+    document.getElementById('finalMessage').style.display='block';
+    launchHearts();
+}
+
+// Funny moving NO button
+const noBtn=document.getElementById('noBtn');
+
+noBtn.addEventListener('mouseover',()=>{
+    noBtn.style.position='relative';
+    noBtn.style.left=Math.random()*200-100+'px';
+    noBtn.style.top=Math.random()*100-50+'px';
+});
+
+// Floating hearts
+function launchHearts(){
+    for(let i=0;i<30;i++){
+        setTimeout(()=>{
+            let heart=document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML='💖';
+            heart.style.left=Math.random()*100+'vw';
+            heart.style.bottom='0px';
+            heart.style.fontSize=(Math.random()*30+20)+'px';
+            document.body.appendChild(heart);
+
+            setTimeout(()=>{
+                heart.remove();
+            },5000);
+
+        },i*150);
+    }
+}
+
+</script>
+
+</body>
+</html>
+```
+
